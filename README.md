@@ -45,6 +45,11 @@ dsh plugin --profile web add '@dsh-community/dsh-paste-input@github:lhh010/dsh-p
 
 兼容数据拉取失败或无该版本条目时，自动回退为旧的普通升级提示（离线安全）。**发版时需同步维护 `compatibility.json`**（与版本表/变更记录同一步骤新增一行）。
 
+### 2026-12-17 · v0.2.23 — 声明支持 dsh-v0.3.0-rc.1 ~ rc.3
+
+- **声明**：支持 dsh-v0.3.0-rc.1 / rc.2 / rc.3（2026-12-17 实机验证：rc.3 上本插件 active 零适配；rc.1 起 0.3.0 成为默认安装版，Cordis 4.0.0-rc.12、Session 职责重拆、前端产物加载标准化均不触及本插件注入面——本插件无 peerDependencies，只依赖 `conversation.input.*` 插槽与 `webServer` 路由注册，两者在 0.3.0 线保持不变）
+- **补登**：v0.2.9 → v0.2.23 期间各版本的宿主支持范围以 [compatibility.json](compatibility.json) 为准（该文件每次发版均有维护，变更记录未同步）
+
 ### 2026-09-30 · v0.2.6 — 桌面端粘贴上传修复（纯插件侧，零宿主改动）
 
 - **修复（桌面端）**：双管齐下绕过桌面宿主两个缺陷（均只见于 dsh-app:// 桌面端，web 端不受影响；上游跟踪 [discussion #8303](https://github.com/deepseek-ai/deepseek-harness/discussions/8303)）：① 会话解析——`ctx.sessions` 在桌面端插件侧为空，改用 `ctx.get('workspaceRegistry')` 按 sessionIds→workspace.path 服务端解析 cwd（无客户端路径输入，不破坏原安全模型）；② 上传传输——桌面转发层破坏二进制 PUT body（Content-Length 与实际字节不符），桌面端改走 base64 JSON 通道（`POST /batches/<id>/files/<n>/base64`），web 端保留二进制快路径。实机验证：桌面端粘贴→copied→发送成功，文件落盘 ✓。同时移除 v0.2.4/0.2.5 的“桌面端不可用”弹窗（已过时），保留 live-session-not-found toast 作为回归安全网。
